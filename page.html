@@ -1,0 +1,58 @@
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>Последний маяк</title>
+<style>
+@font-face{font-family:Os;src:url(data:font/woff2;base64,FONTDATA);font-weight:700}
+*{box-sizing:border-box}body{margin:0;background:#152336;color:#fff5df;font:16px Arial,sans-serif;overflow:hidden;user-select:none}
+canvas,#shade{position:fixed;inset:0}#shade{background:linear-gradient(90deg,#091528ba,transparent 59%),linear-gradient(transparent 64%,#06112099);pointer-events:none}
+[hidden]{display:none!important}button{cursor:pointer;color:inherit;background:#0a182969;border:1px solid #fff6de66;border-radius:7px;height:52px;font:600 16px Arial;display:flex;align-items:center;justify-content:center;gap:13px;backdrop-filter:blur(9px);transition:.18s}
+button:hover{background:#42516399;transform:translateY(-2px)}svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+nav{position:absolute;right:4%;top:5%;display:flex;gap:12px}nav button,#close{width:45px;height:45px;border-radius:50%}
+main{position:absolute;top:49%;left:7%;transform:translateY(-50%)}
+small,footer{display:flex;align-items:center;gap:14px;text-transform:uppercase;font:bold 12px Arial;letter-spacing:3px;color:#ffcd82}
+small:before{content:'';width:44px;height:2px;background:currentColor}
+h1{font:700 min(8.1vw,13vh)/1.08 Os;margin:.2em 0 .47em;text-transform:uppercase;letter-spacing:-.035em;text-shadow:0 5px 25px #19152533}
+main button{width:232px;margin-top:12px}#start{background:#ffbf61;color:#172031;border:0}#start:hover{background:#ffda89}
+footer{position:absolute;bottom:5%;left:7%;color:#fff8;letter-spacing:2px;font:12px monospace}
+dialog,#hud>div,#hint{background:#0d1c2ee8;color:inherit;border:1px solid #fff3;border-radius:12px;padding:18px 24px}
+dialog{padding:30px;width:min(460px,94vw);line-height:1.55}dialog::backdrop{background:#07132599;backdrop-filter:blur(6px)}#close{float:right}h2{margin:3px 0 25px}b{color:#ffc16a}#hud{pointer-events:none;position:fixed;inset:0}#hud>div{position:absolute;left:3%;top:4%;line-height:1.8}#hint{position:absolute;left:50%;bottom:5%;transform:translateX(-50%);text-align:center;width:max-content;max-width:95%}#dot{position:absolute;top:50%;left:50%;width:5px;height:5px;border-radius:100%;background:white;box-shadow:0 0 5px black}#desc{max-width:350px;line-height:1.5}
+@media(max-aspect-ratio:1/1){main{top:62%}h1{font-size:12vw}small{font-size:10px}main button{height:45px;width:190px}}
+#map{position:absolute;right:3%;top:16%;width:clamp(188px,19vw,285px);height:auto;background:#081e30cf;border:1px solid #fff4;border-radius:14px;stroke:none;backdrop-filter:blur(6px)}
+#map text{font:bold 8px Arial;fill:#ffedce;text-anchor:middle}
+dialog{max-height:90vh;overflow:auto}
+#radio{position:absolute;left:50%;bottom:17%;transform:translateX(-50%);width:max-content;max-width:82%;background:#031217cf;color:#e0eded;padding:11px 18px;border-left:2px solid #eeb575;letter-spacing:1px;font:15px monospace}
+small.torch{letter-spacing:1px;font-size:11px;margin-top:7px}small.torch:before{display:none}
+body:after{content:'';position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 45%,#00091455);z-index:1}
+#shade{background:linear-gradient(90deg,#020a11b8,transparent 58%),linear-gradient(transparent 62%,#03080cb0)}
+nav,main,footer,#hud{z-index:2}
+h1{color:#e4e9e4;text-shadow:0 6px 30px #020a10}
+#start{background:#e4b57a}small{color:#dfb582}
+#grain{position:fixed;inset:0;opacity:.052;pointer-events:none;mix-blend-mode:soft-light;animation:dust .5s steps(4) infinite}
+@keyframes dust{to{background-position:137px 89px}}
+@media(prefers-reduced-motion:reduce){#grain{animation:none}}
+input{accent-color:#e4b57a}
+/*SHIFT_STYLE*/
+</style>
+<div id="grain"></div><div id="shade"></div>
+<nav><button id="audio" aria-label="Звук"><svg viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3z"/><path id="waves" d="M17 9l5 6m0-6-5 6"/></svg></button><button id="full" aria-label="Полный экран"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button></nav>
+<main><small id="label">Первая смена　/　0.6</small><h1>Последний<br>маяк</h1><p id="desc"></p>
+<button id="start" disabled><svg viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><path d="M5 3L21 12 5 21Z"/></svg><span id="play">Начать смену</span></button>
+<button id="resume" hidden>Загрузить смену</button>
+<button id="classic">Оборона • 3 ночи</button>
+<button id="help"><svg viewBox="0 0 24 24"><rect x="1" y="5" width="22" height="14" rx="2"/><path d="M5 9h.3M9.5 9h.3M14 9h.3M18.5 9h.3M5 12h.3M9.5 12h.3M14 12h.3M18.5 12h.3M8 15.5h8"/></svg>Управление</button></main>
+<footer><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 5-2 9-6 5 2-9z"/></svg>58° 37′ N &nbsp; 03° 04′ W</footer>
+<section id="hud" hidden><aside id="shortcuts" hidden>Tab · Рюкзак　 J · Журнал　 T · Часы　 G · Карта　 K · Сохранить</aside><aside id="folio" hidden></aside><aside id="radio" hidden></aside><div id="stats"></div><svg id="map" viewBox="-106 -32 216 150">
+<defs><pattern width="20" height="20" id="grid" patternUnits="userSpaceOnUse"><path d="M0 20V0H20" stroke="#87d9eb24" fill="none" stroke-width=".8"/></pattern></defs>
+<rect x="-106" y="-32" width="216" height="150" fill="url(#grid)"/>
+<g fill="#57766b" stroke="#a7b688" stroke-width=".8"><circle cx="7" r="16"/><circle cx="-66" cy="23" r="14"/><circle cx="70" cy="23" r="12"/><circle cx="1.9" cy="90" r="13"/></g>
+<path d="M4 15v8M-53 23h9M58 23h-8M2 77v-8" stroke="#ffc161" stroke-width="4"/>
+<text x="7" y="-20">Маяк</text><text x="-66" y="50">Сосновый мыс</text><text x="70" y="50">Каменные врата</text><text x="2" y="113">Обсерватория</text>
+<path id="position" d="M0 -7L5 5 0 3 -5 5Z" fill="#fff" stroke="#112638" stroke-width="1"/>
+</svg><span id="dot"></span><span id="hint"></span></section>
+<dialog><button id="close">✕</button><h2>Управление</h2>
+<p><b>W A S D</b> — идти, <b>Shift</b> — бежать<br><b>Мышь</b> — осмотреться<br><b>F</b> — включить или выключить фонарик<br><b>E</b> — взаимодействовать</p>
+<p><b>ЛКМ + движение мыши</b> — дверь, ящик, рубильник. В мастерской поверните вентиль по часовой стрелке, чтобы получить топливо. Можно и нажать <b>E</b>. Удерживайте ЛКМ на деревянном ящике, чтобы поднять его. Зажмите ещё и ПКМ для вращения.</p>
+<p><b>R / C</b> — подняться или спуститься на этаж у лестницы со стороны входа.</p>
+<p><b>Первая смена</b><br>Tab — рюкзак, J — журнал, T — часы. Закройте их пробелом. Удерживайте G для карты. B — заменить батарейку. K — сохранить на суше. Автосохранение каждые 25 секунд на суше вне опасности.</p>
+<p>Для входа в подвал нажмите C в вестибюле у лестницы. Подойдите к оборудованию и нажмите E. После запуска маяка пробел в башне ускоряет ожидание следующего события.</p>
+<p><b>Оборона • 3 ночи</b><br>В этом режиме E у пульта или линзы включает прожектор.<br><b>Мышь или A / D</b> — вращать луч<br><b>E</b> — выйти из режима прожектора<br><b>Пробел</b> — начать ночь у пульта<br><b>M</b> — звук, <b>Esc</b> — пауза</p>
+<p><b>E у причала</b> — сесть в лодку или высадиться у золотой метки. <b>W / S</b> — вперёд и назад, <b>A / D</b> — поворот. На островах ищите ящики с улучшениями. Вернитесь к маяку до темноты.</p><p><label><input type="checkbox" id="flashes" checked> Вспышки молний</label></p></dialog>
+<script>/*GAME*/</script></html>

@@ -1,0 +1,23 @@
+#hud.shift #stats{font-size:14px;padding:13px 18px;max-width:min(420px,65vw);border:0;border-left:2px solid #deb577;border-radius:2px;background:linear-gradient(90deg,#07121dfa,#0a1925bf)}
+#stats em,#folio em{font:700 11px Arial;letter-spacing:2px;color:#f3c886;font-style:normal}
+#shortcuts{position:absolute;bottom:4%;left:3%;font:12px monospace;text-shadow:0 1px 4px #000;background:#071822ad;border-radius:5px;padding:8px}
+#hud.shift #hint{bottom:10%;padding:11px 17px;font-size:14px}
+#folio{position:absolute;inset:0;background:#03141fd4;display:grid;place-items:center;z-index:3;backdrop-filter:blur(6px)}
+#folio article{width:min(650px,93vw);max-height:95vh;overflow:auto;background:#142431;border:1px solid #55606a;box-shadow:0 28px 90px #000a;padding:clamp(16px,4vw,36px);border-radius:8px;line-height:1.55}
+#folio h2{font:700 31px Os;margin:6px 0 20px}
+#folio p{margin:10px 0}
+#folio #paper{background:repeating-linear-gradient(transparent 0 27px,#32230c16 27px 28px),#e8d8b8;color:#292923;font:17px/28px Georgia}
+#paper b,#paper em{color:#844926}
+#slots{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+#slots section{padding:9px;background:#091824;border:1px solid #ffffff1a;border-radius:5px;font-size:13px;min-height:74px;display:flex;flex-direction:column;justify-content:space-between}
+#slots svg{color:#ffcc81;width:31px;height:31px;margin:2px auto 9px;display:block}
+#slots i{font:11px monospace;color:#83939b}
+#watch{display:grid;place-items:center;width:242px;height:242px;border:10px solid #4b5558;border-radius:50%;background:radial-gradient(circle,#12252a 64%,transparent 65%),repeating-conic-gradient(#d2ddbe 0deg 1deg,#08181a 1deg 6deg);box-shadow:0 0 0 4px #101718,0 12px 40px #000c,inset 0 0 0 6px #08181a;position:relative;color:#e1f3c8;margin:22px auto}
+#watch span{position:absolute;top:65%;font:16px monospace}
+#watch i{position:absolute;bottom:50%;width:4px;background:#d8e6c7;transform-origin:bottom;border-radius:8px}
+#watch strong{position:absolute;top:10%;letter-spacing:3px}
+#resume{color:#ffda98}
+@media(max-height:630px){main button{height:40px;margin-top:7px}h1{font-size:min(7vw,11vh)}footer{display:none}}
+@media(max-height:640px){#folio article{padding:18px}#slots section{min-height:52px}#slots svg{height:22px;margin-bottom:3px}#folio h2{margin:4px 0 9px;font-size:26px}#folio p{margin:6px 0}#hud.shift #hint{bottom:12%}}
+#hud.shift #radio{bottom:21%}
+#hud.shift:has(#folio:not([hidden]))>:not(#folio){visibility:hidden}
